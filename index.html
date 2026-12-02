@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 Geography — Unit 1 Interactive Examination</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter (English) & Noto Sans Ethiopic (Amharic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+            amharic: ['Noto Sans Ethiopic', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and subtle custom scrollbar */
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif; }
+    .amharic-text { font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif; line-height: 1.75; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeSlideIn 0.28s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-md shrink-0">
+          <!-- Globe Icon -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">Grade 9 Geography — Unit 1</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Geological History &amp; Topography of Ethiopia</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: British Narrator + Teacher Dashboard -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Narrator Quick Toggle -->
+        <button id="btn-narrator-toggle" type="button" onclick="toggleNarratorAuto()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
+          title="Toggle British Female Voice Narrator">
+          <svg id="icon-narrator-on" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="narrator-status-label">UK Narrator: ON</span>
+        </button>
+
+        <!-- Teacher Dashboard Button -->
+        <button id="btn-teacher-dash" type="button" onclick="openTeacherDashboard()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-white hover:bg-slate-700 transition-all shadow-sm">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M3 3v18h18"></path>
+            <path d="M18 17V9"></path>
+            <path d="M13 17V5"></path>
+            <path d="M8 17v-3"></path>
+          </svg>
+          <span>Teacher Dashboard</span>
+          <span id="dash-count-badge" class="ml-0.5 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-400 text-slate-900 font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: WELCOME & IDENTIFICATION ==================== -->
+    <section id="view-start" class="animate-fade-in">
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 px-6 sm:px-10 py-8 sm:py-10 text-white relative">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase mb-4">
+            <span>50 Comprehensive Items</span>
+            <span>&bull;</span>
+            <span>English &amp; አማርኛ Explanations</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+            Unit One: Geological History &amp; Topography of Ethiopia
+          </h2>
+          <p class="text-emerald-100 text-sm sm:text-base max-w-2xl">
+            Interactive auto-graded examination with instant irreversible feedback, bilingual explanations, British female voice narration, and direct score submission.
+          </p>
+        </div>
+
+        <!-- Identification Form & Instructions -->
+        <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-5 gap-8">
+          <!-- Left: Form -->
+          <div class="lg:col-span-3 space-y-5">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Student Identification</h3>
+              <p class="text-sm text-slate-500">Please enter your details accurately before starting the examination.</p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label for="input-fullname" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                  Full Name <span class="text-rose-600">*</span>
+                </label>
+                <input id="input-fullname" type="text" placeholder="e.g., Abebe Bikila Tadesse"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 outline-none transition-all text-slate-900 placeholder:text-slate-400" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="input-idnumber" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                    ID Number <span class="text-rose-600">*</span>
+                  </label>
+                  <input id="input-idnumber" type="text" placeholder="e.g., G9-0142"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 outline-none transition-all text-slate-900 placeholder:text-slate-400" />
+                </div>
+                <div>
+                  <label for="input-section" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                    Section <span class="text-slate-400 font-normal">(Optional)</span>
+                  </label>
+                  <input id="input-section" type="text" placeholder="e.g., 9A"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 outline-none transition-all text-slate-900 placeholder:text-slate-400" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Validation Error -->
+            <div id="start-error" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium flex items-center gap-2">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span id="start-error-text">Please enter both your Full Name and ID Number.</span>
+            </div>
+
+            <!-- Start Button -->
+            <div class="pt-2">
+              <button id="btn-start-quiz" type="button" onclick="startQuiz()"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-base shadow-lg shadow-emerald-600/25 transition-all active:scale-[0.98]">
+                <span>Start Examination</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Rules & Features -->
+          <div class="lg:col-span-2 bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4">
+            <h4 class="font-bold text-slate-900 text-sm uppercase tracking-wider">Examination Guidelines</h4>
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                <span><strong>Irreversible Answers:</strong> Once you click an option, your choice is locked immediately. Choose carefully!</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                <span><strong>Instant Bilingual Feedback:</strong> Correct and wrong answers are highlighted immediately with detailed English &amp; Amharic explanations.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                <span><strong>Navigation:</strong> Use <em>Back</em>, <em>Jump Next / Skip</em>, or the question map to move freely before submitting.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">4</span>
+                <span><strong>British Female Narrator:</strong> Click the speaker button on any question or enable auto-read to listen in a clear British accent.</span>
+              </li>
+            </ul>
+            <div class="pt-2 border-t border-slate-200 text-xs text-slate-500">
+              <span class="font-semibold text-slate-700">Active Narrator Voice:</span>
+              <span id="detected-voice-name" class="text-emerald-700 font-medium">Detecting British female voice...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE QUIZ ==================== -->
+    <section id="view-quiz" class="hidden space-y-5 animate-fade-in">
+      <!-- Top Student & Progress Strip -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-sm" id="student-avatar">ST</div>
+            <div>
+              <p class="text-sm font-bold text-slate-900" id="display-student-name">Student Name</p>
+              <p class="text-xs text-slate-500">ID: <span id="display-student-id" class="font-medium text-slate-700">—</span></p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-semibold">
+              Answered: <span id="stat-answered" class="text-slate-900 font-bold">0</span>/50
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200">
+              Score: <span id="stat-live-score" class="font-bold">0</span>
+            </span>
+            <button type="button" onclick="toggleNavigatorModal()"
+              class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 font-semibold transition-all">
+              Question Map
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-600 rounded-full transition-all duration-300" style="width: 2%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+        <!-- Question Header + Narrator Bar -->
+        <div class="px-5 sm:px-8 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span id="q-badge-num" class="px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs sm:text-sm font-bold">Question 1 of 50</span>
+            <span id="q-topic-badge" class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold">1.1 Meaning &amp; Branches</span>
+          </div>
+
+          <!-- Dedicated Narrator Controls -->
+          <div class="flex items-center gap-2">
+            <button id="btn-read-question" type="button" onclick="narrateCurrentQuestion()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:border-emerald-500 hover:text-emerald-700 text-slate-700 text-xs font-semibold shadow-sm transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span>Read Aloud</span>
+            </button>
+            <button type="button" onclick="stopNarration()"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 text-slate-600 text-xs font-semibold transition-all"
+              title="Stop Voice">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
+              <span>Stop</span>
+            </button>
+            <select id="narrator-rate" onchange="updateNarratorRate()" aria-label="Narration speed"
+              class="px-2 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-700 outline-none focus:border-emerald-500">
+              <option value="0.85">0.85x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.15">1.15x</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Question Body -->
+        <div class="p-5 sm:p-8 space-y-6">
+          <h3 id="q-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+            Question text will appear here...
+          </h3>
+
+          <!-- Clickable Options Grid -->
+          <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Dynamically injected option buttons -->
+          </div>
+
+          <!-- Instant Feedback & Bilingual Explanation Box -->
+          <div id="feedback-box" class="hidden rounded-2xl border p-5 space-y-4 animate-fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span id="feedback-icon" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0"></span>
+                <p id="feedback-title" class="font-extrabold text-base"></p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-700">Answer Locked (Irreversible)</span>
+            </div>
+
+            <!-- English Explanation -->
+            <div class="bg-white/90 rounded-xl p-4 border border-slate-200/80">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">English Explanation</span>
+                <button type="button" onclick="narrateCurrentExplanation()" class="text-xs font-semibold text-teal-700 hover:underline inline-flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  Listen
+                </button>
+              </div>
+              <p id="exp-en" class="text-sm text-slate-700 leading-relaxed"></p>
+            </div>
+
+            <!-- Amharic Explanation -->
+            <div class="bg-white/90 rounded-xl p-4 border border-slate-200/80">
+              <span class="block text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">የአማርኛ ማብራሪያ (Amharic Explanation)</span>
+              <p id="exp-am" class="text-sm text-slate-800 amharic-text"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Footer -->
+        <div class="px-5 sm:px-8 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <!-- Back Button -->
+          <button id="btn-back" type="button" onclick="prevQuestion()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+            <span>Back</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Jump Next / Skip Button -->
+            <button id="btn-next-skip" type="button" onclick="nextOrSkipQuestion()"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-sm transition-all">
+              <span id="btn-next-skip-label">Jump Next / Skip</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            </button>
+
+            <!-- Submit Quiz Button -->
+            <button id="btn-submit-quiz" type="button" onclick="requestSubmitQuiz()"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-sm shadow-md transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>
+              <span>Submit Exam</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS & EMAIL SUBMISSION ==================== -->
+    <section id="view-results" class="hidden space-y-6 animate-fade-in">
+      <!-- Score Summary Card -->
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 px-6 sm:px-10 py-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="text-center md:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-2">Examination Completed</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold" id="res-student-name">Student Name</h2>
+            <p class="text-emerald-100 text-sm mt-1">
+              ID: <span id="res-student-id" class="font-semibold"></span>
+              <span id="res-student-section-wrap" class="hidden"> &bull; Section: <span id="res-student-section" class="font-semibold"></span></span>
+            </p>
+            <p id="res-performance-msg" class="mt-3 text-sm sm:text-base font-medium text-amber-200"></p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-white/15 backdrop-blur-md rounded-2xl px-6 py-4 border border-white/20">
+            <div class="text-center">
+              <div class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+                <span id="res-score">0</span><span class="text-xl text-emerald-200">/50</span>
+              </div>
+              <div class="text-xs uppercase tracking-wider text-emerald-100 mt-1">Final Score</div>
+            </div>
+            <div class="w-px h-12 bg-white/25"></div>
+            <div class="text-center">
+              <div id="res-percent" class="text-3xl sm:text-4xl font-extrabold text-amber-300">0%</div>
+              <div id="res-grade" class="text-xs font-bold uppercase tracking-wider bg-white text-emerald-800 px-2.5 py-0.5 rounded-full mt-1">Grade</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown Stats & Email Submission -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+              <p class="text-xs font-semibold text-emerald-700 uppercase">Correct</p>
+              <p id="res-correct-count" class="text-2xl font-extrabold text-emerald-800 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center">
+              <p class="text-xs font-semibold text-rose-700 uppercase">Incorrect</p>
+              <p id="res-wrong-count" class="text-2xl font-extrabold text-rose-800 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200 text-center">
+              <p class="text-xs font-semibold text-slate-600 uppercase">Unanswered</p>
+              <p id="res-skipped-count" class="text-2xl font-extrabold text-slate-800 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+              <p class="text-xs font-semibold text-amber-800 uppercase">Time Taken</p>
+              <p id="res-time-taken" class="text-2xl font-extrabold text-amber-900 mt-1">0m 0s</p>
+            </div>
+          </div>
+
+          <!-- Email Submission Box -->
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-50 to-emerald-50/60 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">Send Official Score to Teacher</h3>
+              <p class="text-sm text-slate-600 mt-0.5">
+                Email your graded result directly to <span class="font-semibold text-emerald-800">mesayferedegn2@gmail.com</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+              <button type="button" onclick="sendScoreViaEmail()"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Email Score Now</span>
+              </button>
+              <button type="button" onclick="copyReportToClipboard()"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy Report</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" onclick="narrateResultSummary()"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 font-semibold text-sm transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span>Read Score Aloud</span>
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="openTeacherDashboard()"
+                class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition-all">
+                View Teacher Dashboard
+              </button>
+              <button type="button" onclick="resetForNewStudent()"
+                class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm transition-all">
+                New Attempt / Next Student
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Review List of All 50 Items -->
+      <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Complete Answer Review (All 50 Questions)</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Review every question with English and Amharic explanations.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="filterReview('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All (50)</button>
+            <button type="button" onclick="filterReview('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-rose-100 hover:text-rose-800">Missed / Wrong</button>
+            <button type="button" onclick="filterReview('correct')" id="filter-correct" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-100 hover:text-emerald-800">Correct</button>
+          </div>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: TEACHER RESULTS DASHBOARD ==================== -->
+    <section id="view-teacher" class="hidden space-y-6 animate-fade-in">
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+        <div class="bg-slate-900 text-white px-6 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Instructor Portal</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Teacher Results Dashboard</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">All recorded student submissions saved on this browser &bull; Target Email: mesayferedegn2@gmail.com</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="exportDashboardCSV()"
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition-all">
+              Export CSV
+            </button>
+            <button type="button" onclick="requestClearDashboard()"
+              class="px-4 py-2 rounded-xl bg-rose-600/90 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition-all">
+              Clear Records
+            </button>
+            <button type="button" onclick="closeTeacherDashboard()"
+              class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition-all">
+              &larr; Return
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Row -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Total Submissions</p>
+              <p id="kpi-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <p class="text-xs font-semibold text-emerald-700 uppercase">Average Score</p>
+              <p id="kpi-avg" class="text-2xl font-extrabold text-emerald-800 mt-1">0%</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <p class="text-xs font-semibold text-amber-800 uppercase">Highest Score</p>
+              <p id="kpi-high" class="text-2xl font-extrabold text-amber-900 mt-1">0/50</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200">
+              <p class="text-xs font-semibold text-teal-700 uppercase">Pass Rate (&ge;50%)</p>
+              <p id="kpi-pass" class="text-2xl font-extrabold text-teal-800 mt-1">0%</p>
+            </div>
+          </div>
+
+          <!-- Submissions Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-bold">#</th>
+                  <th class="py-3.5 px-4 font-bold">Student Full Name</th>
+                  <th class="py-3.5 px-4 font-bold">ID Number</th>
+                  <th class="py-3.5 px-4 font-bold">Score</th>
+                  <th class="py-3.5 px-4 font-bold">Percentage</th>
+                  <th class="py-3.5 px-4 font-bold">Grade</th>
+                  <th class="py-3.5 px-4 font-bold">Submitted At</th>
+                  <th class="py-3.5 px-4 font-bold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-table-body" class="divide-y divide-slate-200 bg-white">
+                <!-- Rows populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-5 text-center text-xs text-slate-400 border-t border-slate-200 bg-white mt-auto">
+    Grade 9 Geography Interactive Assessment &bull; Unit One: Geological History &amp; Topography of Ethiopia
+  </footer>
+
+  <!-- ==================== QUESTION NAVIGATOR MODAL ==================== -->
+  <div id="modal-navigator" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-slate-900 text-base">Question Navigator (1–50)</h3>
+          <p class="text-xs text-slate-500">Click any number to jump directly to that question.</p>
+        </div>
+        <button type="button" onclick="toggleNavigatorModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto">
+        <div id="navigator-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+          <!-- 50 buttons injected dynamically -->
+        </div>
+        <div class="flex flex-wrap items-center gap-4 mt-5 pt-4 border-t border-slate-200 text-xs text-slate-600">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Correct</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Incorrect</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200"></span>Unanswered</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-amber-500 bg-white"></span>Current</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM MESSAGE / CONFIRMATION MODAL (NO alert/confirm) ==================== -->
+  <div id="modal-dialog" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 space-y-4 animate-fade-in">
+      <h3 id="dialog-title" class="text-lg font-extrabold text-slate-900">Confirm Action</h3>
+      <p id="dialog-message" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="dialog-btn-cancel" type="button" onclick="closeDialog()"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100 transition-all">
+          Cancel
+        </button>
+        <button id="dialog-btn-confirm" type="button"
+          class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-all">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold shadow-xl flex items-center gap-2 animate-fade-in">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>
+    <span id="toast-text">Notification</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. COMPLETE DATASET — ALL 50 UNIT 1 MCQs WITH BILINGUAL EXPLANATIONS
+     *************************************************************************/
+    const QUESTIONS = [
+      {
+        id: 1,
+        topic: "1.1 Meaning & Branches",
+        q: 'The term "Geography" was first coined by the Greek philosopher Eratosthenes from two Greek words meaning:',
+        options: { A: "Earth and study", B: "Earth and writing", C: "Nature and mapping", D: "World and science" },
+        ans: "B",
+        en: 'Eratosthenes (276–194 B.C.) combined two Greek words: "Geo" meaning earth and "Graphos" meaning writing or description, defining geography as the description of the earth.',
+        am: 'ታዋቂው የግሪክ ፈላስፋ ኤራቶስተነስ (276–194 ዓ.ዓ.) "ጂኦግራፊ" የሚለውን ቃል "ጂኦ" (መሬት) እና "ግራፎስ" (መጻፍ/መግለጽ) ከሚሉት ሁለት የግሪክ ቃላት አጣምሮ የፈጠረው ሲሆን ትርጉሙም የመሬት መግለጫ ማለት ነው።'
+      },
+      {
+        id: 2,
+        topic: "1.1 Meaning & Branches",
+        q: 'Which scholar defined geography as "a synthesizing discipline to connect the general with the particular through measurement, mapping, and a regional emphasis"?',
+        options: { A: "Richard Hartshorne", B: "Maurice Yeates", C: "Alexander Von Humboldt", D: "Eratosthenes" },
+        ans: "C",
+        en: "Alexander Von Humboldt (1769–1859) defined geography as a synthesizing discipline that connects general phenomena with particular features through measurement, mapping, and regional emphasis.",
+        am: 'አሌክሳንደር ቮን ሃምቦልት (1769–1859) ጂኦግራፊን በመለካት፣ ካርታ በመሥራት እና በአካባቢያዊ ትኩረት አጠቃላይ እና ልዩ ክስተቶችን የሚያገናኝ አቀናጅ የትምህርት ዘርፍ እንደሆነ ገልጾታል።'
+      },
+      {
+        id: 3,
+        topic: "1.1 Meaning & Branches",
+        q: "Why is it difficult to forward a single universally accepted definition of geography?",
+        options: { A: "It only studies ancient place names", B: "It has no connection with modern technology", C: "Its focus is restricted to physical landforms", D: "Its dynamic nature and changing scope and methods" },
+        ans: "D",
+        en: "Geography has no single universal definition because the discipline is dynamic; its scope, focus, and research methods continuously evolve with new discoveries and technologies.",
+        am: 'ጂኦግራፊ በሁሉም ጊዜና ቦታ ተቀባይነት ያለው አንድ ወጥ ትርጉም ለመስጠት አስቸጋሪ የሆነበት ምክንያት የትምህርቱ ተለዋዋጭ ባህሪ እንዲሁም የጥናት ወሰኑና ዘዴዎቹ በየጊዜው እያደጉ ስለሚሄዱ ነው።'
+      },
+      {
+        id: 4,
+        topic: "1.1 Meaning & Branches",
+        q: "Which sphere of the Earth examined by geography refers to the part of the environment made or modified by humans?",
+        options: { A: "Anthroposphere", B: "Lithosphere", C: "Biosphere", D: "Hydrosphere" },
+        ans: "A",
+        en: "The anthroposphere is the part of the environment constructed or modified by human activities, such as cities, farms, roads, and industries.",
+        am: 'አንትሮፖስፌር (Anthroposphere) የሚባለው በሰው ልጅ የተሠራው ወይም በሰው እንቅስቃሴ የተለወጠው የአካባቢ ክፍል (እንደ ከተሞች፣ መንገዶችና እርሻዎች) ነው።'
+      },
+      {
+        id: 5,
+        topic: "1.1 Meaning & Branches",
+        q: "The solid layer of rocks that covers the entire surface of the Earth is known as the:",
+        options: { A: "Atmosphere", B: "Lithosphere", C: "Hydrosphere", D: "Biosphere" },
+        ans: "B",
+        en: "The lithosphere is the rigid, solid outer layer of rocks covering the Earth's surface. In contrast, the atmosphere is air, the hydrosphere is water, and the biosphere is living organisms.",
+        am: 'ሊቶስፌር (Lithosphere) መላውን የመሬት ገጽ የሚሸፍነው ጠንካራ የዓለት ንብርብር ነው። አትሞስፌር አየርን፣ ሃይድሮስፌር ውኃን፣ ባዮስፌር ደግሞ ሕይወት ያላቸውን ፍጥረታት ይወክላሉ።'
+      },
+      {
+        id: 6,
+        topic: "1.1 Meaning & Branches",
+        q: "Which of the following is NOT one of the modern technologies mentioned as being used in geography to analyze information accurately?",
+        options: { A: "Computers", B: "Global Positioning System (GPS)", C: "Geographic Information System (GIS)", D: "Seismograph" },
+        ans: "D",
+        en: "The textbook highlights computers, Global Positioning System (GPS), and Geographic Information System (GIS) as modern geographic tools for spatial analysis. A seismograph specifically measures earthquake waves.",
+        am: 'በመማሪያ መጽሐፉ መሠረት ጂኦግራፊ መረጃን በትክክል ለመተንተን የሚጠቀምባቸው ዘመናዊ ቴክኖሎጂዎች ኮምፒውተሮች፣ GPS እና GIS ናቸው። ሴይስሞግራፍ የመሬት መንቀጥቀጥን መለኪያ መሣሪያ ነው።'
+      },
+      {
+        id: 7,
+        topic: "1.1 Meaning & Branches",
+        q: "The sub-branch of physical geography that studies landforms, their distribution, origin, and the forces that change them is:",
+        options: { A: "Climatology", B: "Oceanography", C: "Geomorphology", D: "Soil geography" },
+        ans: "C",
+        en: "Geomorphology is the specialized branch of physical geography dedicated to studying landforms, their spatial distribution, their origin, and the internal and external forces that shape them.",
+        am: 'ጂኦሞርፎሎጂ (Geomorphology) የመሬት አቀማመጥን (landforms)፣ ስርጭታቸውን፣ አፈጣጠራቸውን እና የሚለውጧቸውን ኃይሎች የሚያጠና የተፈጥሮ ጂኦግራፊ ንዑስ ዘርፍ ነው።'
+      },
+      {
+        id: 8,
+        topic: "1.1 Meaning & Branches",
+        q: "Which subdivision of biogeography investigates why certain animals live in one region and not in another, as well as animal migration?",
+        options: { A: "Zoogeography", B: "Phytogeography", C: "Climatology", D: "Anthropogeography" },
+        ans: "A",
+        en: "Biogeography is divided into phytogeography (distribution of plants) and zoogeography (distribution, habitat, and migration patterns of animals).",
+        am: 'ባዮጂኦግራፊ በሁለት ይከፈላል፤ ፋይቶጂኦግራፊ የዕፅዋትን ስርጭት ሲያጠና፣ ዙጂኦግራፊ (Zoogeography) ደግሞ እንስሳት ለምን በተወሰኑ አካባቢዎች እንደሚኖሩና የፍልሰት ሁኔታቸውን ያጠናል።'
+      },
+      {
+        id: 9,
+        topic: "1.1 Meaning & Branches",
+        q: "A geographer studying patterns of voting, changes in political boundaries, and political instability is specializing in:",
+        options: { A: "Cultural geography", B: "Urban geography", C: "Economic geography", D: "Political geography" },
+        ans: "D",
+        en: "Political geography examines political systems, how people exercise power, changes in political boundaries, voting patterns, and issues of political instability.",
+        am: 'ፖለቲካዊ ጂኦግራፊ (Political geography) የፖለቲካ ሥርዓቶችን፣ የድንበር ለውጦችን፣ የምርጫ ዘይቤዎችን እና የፖለቲካ አለመረጋጋት ችግሮችን የሚያጠና የሰው ልጅ ጂኦግራፊ ዘርፍ ነው።'
+      },
+      {
+        id: 10,
+        topic: "1.1 Meaning & Branches",
+        q: "Which branch of human geography focuses on the development of towns and cities, where different groups live, and why slums develop?",
+        options: { A: "Historical geography", B: "Urban geography", C: "Population geography", D: "Cultural geography" },
+        ans: "B",
+        en: "Urban geography studies the origin, development, and characteristics of towns and cities, including residential patterns of different groups and the causes and locations of slums.",
+        am: 'የከተማ ጂኦግራፊ (Urban geography) የከተሞችን እድገትና ባህሪያት፣ የተለያዩ የማኅበረሰብ ክፍሎች በከተማ ውስጥ የሚኖሩበትን ቦታ እንዲሁም ድሆች የሚኖሩባቸው ሰፈሮች (slums) ለምንና የት እንደሚፈጠሩ ያጠናል።'
+      },
+      {
+        id: 11,
+        topic: "1.2 Location, Size & Shape",
+        q: "Expressing the position of a country in relation to its neighboring countries is referred to as:",
+        options: { A: "Absolute location", B: "Strategic location", C: "Vicinal location", D: "Astronomical location" },
+        ans: "C",
+        en: "Relative location has two forms: vicinal location (position relative to neighboring countries) and strategic/geological location (position relative to major landmasses and water bodies).",
+        am: 'አንጻራዊ መገኛ በሁለት ይከፈላል፤ ጎረቤታዊ መገኛ (Vicinal location) አንድ ሀገር ከጎረቤት ሀገራት አንጻር ያለበትን አቀማመጥ ሲገልጽ፣ ስትራቴጂካዊ መገኛ ደግሞ ከታላላቅ የብስና የውኃ አካላት አንጻር ይገልጻል።'
+      },
+      {
+        id: 12,
+        topic: "1.2 Location, Size & Shape",
+        q: "What is the total length of Ethiopia's international boundary line shared with its six neighboring countries?",
+        options: { A: "5,260 km", B: "3,727 km", C: "7,200 km", D: "1,600 km" },
+        ans: "A",
+        en: "Ethiopia shares a total international boundary length of 5,260 km with its six neighbors: Somalia (1,600 km), South Sudan (1,006 km), Eritrea (840 km), Kenya (760 km), Sudan (744 km), and Djibouti (310 km).",
+        am: 'ኢትዮጵያ ከስድስት ጎረቤት ሀገራት ጋር የምትጋራው ጠቅላላ የድንበር ርዝመት 5,260 ኪሎ ሜትር ነው። (ሶማሊያ 1,600፣ ደቡብ ሱዳን 1,006፣ ኤርትራ 840፣ ኬንያ 760፣ ሱዳን 744፣ ጅቡቲ 310 ኪ.ሜ)።'
+      },
+      {
+        id: 13,
+        topic: "1.2 Location, Size & Shape",
+        q: "Which neighboring country shares the shortest boundary line with Ethiopia?",
+        options: { A: "Eritrea", B: "Djibouti", C: "Sudan", D: "Kenya" },
+        ans: "B",
+        en: "The Republic of Djibouti shares the shortest international boundary with Ethiopia at only 310 km, whereas Somalia shares the longest at 1,600 km.",
+        am: 'ጅቡቲ ከኢትዮጵያ ጋር በ310 ኪሎ ሜትር ብቻ በመዋሰን አጭሩን የድንበር ርዝመት የምትጋራ ሀገር ስትሆን፣ ሶማሊያ ደግሞ በ1,600 ኪ.ሜ ረጅሙን ድንበር ትጋራለች።'
+      },
+      {
+        id: 14,
+        topic: "1.2 Location, Size & Shape",
+        q: "With which neighboring country does Ethiopia share its second longest boundary line (1,006 km)?",
+        options: { A: "Somalia", B: "Eritrea", C: "Kenya", D: "South Sudan" },
+        ans: "D",
+        en: "South Sudan shares 1,006 km of border with Ethiopia, making it the second longest shared boundary after Somalia (1,600 km).",
+        am: 'ደቡብ ሱዳን ከኢትዮጵያ ጋር 1,006 ኪሎ ሜትር ድንበር በመጋራት ከሶማሊያ (1,600 ኪ.ሜ) ቀጥሎ ሁለተኛውን ረጅም ድንበር የምትጋራ ሀገር ናት።'
+      },
+      {
+        id: 15,
+        topic: "1.2 Location, Size & Shape",
+        q: "In terms of vicinal location, Ethiopia is situated:",
+        options: { A: "East and southeast of Somalia", B: "North of Eritrea", C: "West and northwest of Somalia", D: "South of Kenya" },
+        ans: "C",
+        en: "According to Table 1.1, Ethiopia lies west and northwest of Somalia, south of Eritrea, north of Kenya, west of Djibouti, east and southeast of Sudan, and northeast of South Sudan.",
+        am: 'በጎረቤታዊ መገኛዋ ኢትዮጵያ ከሶማሊያ በምዕራብና በሰሜን ምዕራብ፣ ከኤርትራ በደቡብ፣ ከኬንያ በሰሜን፣ ከጅቡቲ በምዕራብ፣ ከሱዳን በምሥራቅና ደቡብ ምሥራቅ እንዲሁም ከደቡብ ሱዳን በሰሜን ምሥራቅ ትገኛለች።'
+      },
+      {
+        id: 16,
+        topic: "1.2 Location, Size & Shape",
+        q: "Which of the following correctly describes Ethiopia's strategic (natural) location?",
+        options: { A: "Southwest of the Red Sea and northwest of the Indian Ocean", B: "Northeast of the Red Sea and southeast of the Indian Ocean", C: "North of the Mediterranean Sea and east of Asia", D: "Southeast of Asia and north of Europe" },
+        ans: "A",
+        en: "Strategically, Ethiopia is located in the Horn of Africa, southwest of the Red Sea, northwest of the Indian Ocean, southwest of Asia, south of Europe, south of the Mediterranean Sea, and in the Nile Basin.",
+        am: 'በስትራቴጂካዊ (ተፈጥሯዊ) መገኛዋ ኢትዮጵያ በአፍሪካ ቀንድ፣ ከቀይ ባሕር በደቡብ ምዕራብ፣ ከሕንድ ውቅያኖስ በሰሜን ምዕራብ፣ ከእስያ በደቡብ ምዕራብ እና ከአውሮፓ በደቡብ ትገኛለች።'
+      },
+      {
+        id: 17,
+        topic: "1.2 Location, Size & Shape",
+        q: "What is the absolute (astronomical) location of Ethiopia?",
+        options: { A: "3°S – 15°N and 33°E – 48°E", B: "3°N – 15°N and 33°E – 48°E", C: "3°N – 18°N and 30°E – 48°E", D: "5°N – 15°N and 33°W – 48°W" },
+        ans: "B",
+        en: "Ethiopia lies entirely in the Northern and Eastern Hemispheres between 3°N and 15°N latitudes (12° span) and between 33°E and 48°E longitudes (15° span).",
+        am: 'የኢትዮጵያ ፍጹማዊ (አስትሮኖሚካዊ) መገኛ ሙሉ በሙሉ በሰሜናዊ እና ምሥራቃዊ ንፍቀ-ክበብ ውስጥ ከ3° ሰሜን እስከ 15° ሰሜን ኬክሮስ እና ከ33° ምሥራቅ እስከ 48° ምሥራቅ ኬንትሮስ መካከል ነው።'
+      },
+      {
+        id: 18,
+        topic: "1.2 Location, Size & Shape",
+        q: "Which of the following represents the westernmost extreme point of Ethiopia?",
+        options: { A: "Moyalle in Borena", B: "Northern tip of Tigray", C: "Tip of Ogaden", D: "Akobo in Gambella" },
+        ans: "D",
+        en: "Ethiopia's four extreme points are: Northern tip of Tigray (North), Moyalle in Borena (South), Akobo in Gambella (West), and the tip of Ogaden (East).",
+        am: 'የኢትዮጵያ አራቱ ጫፎች፦ በሰሜን የትግራይ ሰሜናዊ ጫፍ፣ በደቡብ ሞያሌ (ቦረና)፣ በምዕራብ አኮቦ (ጋምቤላ) እና በምሥራቅ የኦጋዴን ጫፍ ናቸው።'
+      },
+      {
+        id: 19,
+        topic: "1.2 Location, Size & Shape",
+        q: "With a total area of 1,106,000 km², Ethiopia ranks what in areal size in Africa?",
+        options: { A: "First largest", B: "Fifth largest", C: "Tenth largest", D: "Twelfth largest" },
+        ans: "C",
+        en: "Ethiopia has a total area of 1,106,000 km² (0.7% of the world's land and 3.6% of Africa's landmass), making it the 10th largest country in Africa and the largest in the Horn of Africa.",
+        am: 'ኢትዮጵያ 1,106,000 ካሬ ኪሎ ሜትር ስፋት ያላት ሲሆን ይህም በአፍሪካ 10ኛዋ ሰፊ ሀገር እና በአፍሪካ ቀንድ ደግሞ ትልቋ ሀገር ያደርጋታል።'
+      },
+      {
+        id: 20,
+        topic: "1.2 Location, Size & Shape",
+        q: "Which of the following is a disadvantage resulting from Ethiopia's large areal size?",
+        options: { A: "High expenditure required for administration and infrastructure", B: "Possession of a large amount of arable land", C: "Presence of diverse agro-ecological zones", D: "Availability of a great variety of mineral resources" },
+        ans: "A",
+        en: "While diverse agro-ecological zones, arable land, and mineral variety are advantages, Ethiopia's large size brings disadvantages such as high administrative costs, huge financial requirements for infrastructure, and needing a large defense force.",
+        am: 'የኢትዮጵያ ሰፊ የቆዳ ስፋት ከሚያስከትላቸው ጉዳቶች መካከል ለአስተዳደርና ለመሠረተ ልማት ግንባታ ከፍተኛ ወጪ መጠየቁ፣ ሰፊ የመከላከያ ሠራዊት ማስፈለጉ እና ውጤታማ አስተዳደር ለመዘርጋት ፈታኝ መሆኑ ይጠቀሳሉ።'
+      },
+      {
+        id: 21,
+        topic: "1.2 Location, Size & Shape",
+        q: "Ethiopia's calculated Boundary-Circumference (B/C) ratio is 1.411. What does this value imply about Ethiopia's shape?",
+        options: { A: "It is completely elongated and linear", B: "It deviates by 41% from a theoretical circular shape", C: "It is a perfect circle with zero deviation", D: "It is a truncated shape with no compactness" },
+        ans: "B",
+        en: "A B/C ratio of 1.0 indicates a perfect circle. Ethiopia's B/C ratio of 1.411 falls within the approximate compactness range (0.5–1.5) and indicates a 41% deviation from a theoretical circle.",
+        am: 'የድንበርና የክብ ዙሪያ ንጽጽር (B/C ratio) 1.0 ሲሆን ፍጹም ክብ ቅርጽን ያሳያል። የኢትዮጵያ 1.411 መሆኑ ሀገሪቱ ከፍጹም ክብ ቅርጽ በ41% እንደምታፈነግጥ ነገር ግን በአጠቃላይ ክብ (compact) ቅርጽ እንዳላት ያመለክታል።'
+      },
+      {
+        id: 22,
+        topic: "1.2 Location, Size & Shape",
+        q: "Ethiopia's Area-Boundary (A/B) ratio of approximately 210 km² implies that:",
+        options: { A: "Ethiopia's boundary is 210 times longer than its area", B: "The country's radius is 210 km from its center", C: "The average distance between borders is 210 km", D: "Defending 1 km of border protects 210 km² of hinterland" },
+        ans: "D",
+        en: "The Area-Boundary ratio (1,106,000 km² ÷ 5,260 km ≈ 210 km²) shows a major defensive advantage: safeguarding 1 km of international border protects about 210 km² of interior territory.",
+        am: 'የስፋትና የድንበር ርዝመት ንጽጽር (A/B = 210 ካሬ ኪ.ሜ) የሚያሳየው ከፍተኛ ወታደራዊ ጠቀሜታ ነው፤ ይኸውም 1 ኪሎ ሜትር ድንበርን በመጠበቅ 210 ካሬ ኪሎ ሜትር የውስጥ ግዛትን ከጠላት ጥቃት መከላከል ይቻላል።'
+      },
+      {
+        id: 23,
+        topic: "1.3.1 Geological History",
+        q: "Which of the following is NOT one of the three criteria used to distinguish one geological era from another?",
+        options: { A: "Relative positions of the continents", B: "Character of the prevailing climate", C: "Predominant life forms", D: "Total human population size" },
+        ans: "D",
+        en: "Geological eras are distinguished by three criteria: (1) relative positions of the continents, (2) character of the prevailing climate, and (3) predominant life forms (plants and animals). Humans only evolved in the most recent Quaternary period.",
+        am: 'የጂኦሎጂ ዘመናት የሚለዩት በሦስት መስፈርቶች ነው፦ በአህጉራት አቀማመጥ፣ በነበረው የአየር ንብረት ባህሪ እና በበላይነት በነበሩት ሕይወት ያላቸው ፍጥረታት። የሰው ልጅ ብዛት መስፈርት አይደለም።'
+      },
+      {
+        id: 24,
+        topic: "1.3.1 Geological History",
+        q: "The oldest and longest geological era, covering about 5/6 of the Earth's geological time, is the:",
+        options: { A: "Precambrian Era", B: "Paleozoic Era", C: "Mesozoic Era", D: "Cenozoic Era" },
+        ans: "A",
+        en: "The Precambrian Era lasted from 4.5 billion to 600 million years ago, making it the oldest and longest era and covering about 5/6 of Earth's total geological history.",
+        am: 'ፕሪካምብሪያን ዘመን (ከ4.5 ቢሊዮን እስከ 600 ሚሊዮን ዓመታት በፊት) እጅግ ጥንታዊውና ረጅሙ የጂኦሎጂ ዘመን ሲሆን ከጠቅላላው የመሬት ታሪክ 5/6ኛውን ይሸፍናል።'
+      },
+      {
+        id: 25,
+        topic: "1.3.1 Geological History",
+        q: "Which type of rock was formed during the Precambrian Era and lies beneath all other rocks in Ethiopia?",
+        options: { A: "Trappean basaltic lava", B: "Old crystalline basement complex rock", C: "Hintalo limestone", D: "Upper sandstone" },
+        ans: "B",
+        en: "During the Precambrian Era, intensive volcanism, folding, and metamorphism formed the old crystalline basement complex rocks, which form the foundation beneath all younger rocks in Ethiopia.",
+        am: 'በፕሪካምብሪያን ዘመን በከፍተኛ የእሳተ ገሞራና የመታጠፍ ሂደት የተፈጠረው ጥንታዊው የክሪስታላይን መሠረት ዓለት (Old crystalline basement complex rock) ከሌሎች ዓለቶች ሁሉ ሥር ይገኛል።'
+      },
+      {
+        id: 26,
+        topic: "1.3.1 Geological History",
+        q: "Which era is the ONLY geological era that left a gap in rock formation in Ethiopia due to massive denudation and peneplanation?",
+        options: { A: "Precambrian Era", B: "Mesozoic Era", C: "Paleozoic Era", D: "Cenozoic Era" },
+        ans: "C",
+        en: "In Ethiopia, the Paleozoic Era (600–250 million years ago) was dominated by massive erosion (denudation) and leveling (peneplanation) with no major rock deposition, leaving a gap in rock formation.",
+        am: 'በፓሊዮዞይክ ዘመን በኢትዮጵያ ውስጥ ዋነኛው ሂደት ከፍተኛ የመሸርሸር (denudation) እና መሬትን የማስተካከል (peneplanation) ሂደት ስለነበር፣ ምንም ዓይነት ጉልህ ዓለት ሳይፈጠር የዓለት ክፍተት (gap) የተፈጠረበት ብቸኛው ዘመን ነው።'
+      },
+      {
+        id: 27,
+        topic: "1.3.1 Geological History",
+        q: "What residual landform features were formed in some parts of Ethiopia as a result of massive denudation during the Paleozoic Era?",
+        options: { A: "Inselbergs", B: "Grabens", C: "Cinder cones", D: "Fumaroles" },
+        ans: "A",
+        en: "Massive denudation during the Paleozoic Era wore down Precambrian mountains into flat plains (peneplains), leaving behind isolated resistant residual hills called inselbergs.",
+        am: 'በፓሊዮዞይክ ዘመን በተከሰተው ከፍተኛ የመሸርሸር ሂደት ሳቢያ ጠንካራ የዓለት ቅሪቶች ሆነው የቀሩ ተራራማ ቅርጾች ኢንሰልበርግስ (Inselbergs) ይባላሉ።'
+      },
+      {
+        id: 28,
+        topic: "1.3.1 Geological History",
+        q: "The Paleozoic Era is biologically well known for the predominance of:",
+        options: { A: "Dinosaurs", B: "Mammals and birds", C: "One-celled amoebas", D: "Invertebrates" },
+        ans: "D",
+        en: "Biologically, the Paleozoic Era is characterized by the predominance of invertebrates (animals without backbones), whereas the Mesozoic was the era of reptiles/dinosaurs.",
+        am: 'በባዮሎጂያዊ ታሪክ የፓሊዮዞይክ ዘመን የአከርካሪ አጥንት በሌላቸው እንስሳት (Invertebrates) የበላይነት የሚታወቅ ዘመን ነው።'
+      },
+      {
+        id: 29,
+        topic: "1.3.1 Geological History",
+        q: "Which geological process dominated the Horn of Africa during the Mesozoic Era?",
+        options: { A: "Intensive folding and mountain building", B: "Alternate slow sinking and uplifting (epeirogenesis)", C: "Formation of the Great East African Rift Valley", D: "Massive Quaternary volcanic eruptions" },
+        ans: "B",
+        en: "The Mesozoic Era (250–70 million years ago) was marked by epeirogenesis — alternate slow sinking (subsidence) and uplifting of the Horn of Africa landmass, causing sea transgression and regression.",
+        am: 'ሜሶዞይክ ዘመን በአፍሪካ ቀንድ ላይ በቀስታ የመሬት መስመጥና መነሳት (Epeirogenesis) ሂደት የሚታወቅ ሲሆን፣ ይህም የባሕር ወደ የብስ መግባትንና መመለስን አስከትሏል።'
+      },
+      {
+        id: 30,
+        topic: "1.3.1 Geological History",
+        q: "During the Triassic Period, the transgression of the sea into southeastern Ethiopia led to the deposition of the oldest sedimentary rock called:",
+        options: { A: "Hintalo limestone", B: "Upper sandstone", C: "Adigrat sandstone", D: "Trappean basalt" },
+        ans: "C",
+        en: "During the Triassic Period, the land sank and the sea transgressed from the southeast, depositing Adigrat sandstone — the oldest sedimentary rock in Ethiopia.",
+        am: 'በትራያሲክ ክፍለ-ዘመን መሬቱ ሲሰምጥ ባሕሩ ከደቡብ ምሥራቅ ወደ ውስጥ በመግባት በኢትዮጵያ እጅግ ጥንታዊውን ደለላማ ዓለት ማለትም የዓዲግራት አሸዋ ዓለት (Adigrat sandstone) አስቀመጠ።'
+      },
+      {
+        id: 31,
+        topic: "1.3.1 Geological History",
+        q: "Which sedimentary rock was deposited during the Jurassic Period as the sea continued to transgress northwestward?",
+        options: { A: "Hintalo limestone", B: "Adigrat sandstone", C: "Upper sandstone", D: "Crystalline granite" },
+        ans: "A",
+        en: "As the sea continued to advance northwestward during the Jurassic Period, deep marine conditions deposited Hintalo limestone over the Adigrat sandstone.",
+        am: 'በጁራሲክ ክፍለ-ዘመን የባሕሩ ወደ ሰሜን ምዕራብ መስፋፋት ሲቀጥል ህንጣሎ የኖራ ዓለት (Hintalo limestone) የተባለው ደለላማ ዓለት ተፈጠረ።'
+      },
+      {
+        id: 32,
+        topic: "1.3.1 Geological History",
+        q: "During the Cretaceous Period, the sea regressed toward the southeast, depositing Upper Sandstone. Consequently, Upper Sandstone is:",
+        options: { A: "Oldest in the southeast and youngest in the northwest", B: "Youngest in the southeast and oldest in the northwest", C: "Equal in age across the entire country", D: "Found beneath Adigrat sandstone everywhere" },
+        ans: "B",
+        en: "Because the landmass uplifted in the northwest first, the sea retreated southeastward. Deposition began earlier in the northwest and ended last in the southeast, making Upper Sandstone oldest in the northwest and youngest in the southeast.",
+        am: 'በክሪቴሺየስ ክፍለ-ዘመን ባሕሩ ከሰሜን ምዕራብ ወደ ደቡብ ምሥራቅ ሲመለስ የላይኛው አሸዋ ዓለት (Upper Sandstone) መጀመሪያ በሰሜን ምዕራብ፣ መጨረሻ ደግሞ በደቡብ ምሥራቅ ስለተቀመጠ በደቡብ ምሥራቅ ወጣት በሰሜን ምዕራብ ደግሞ ዕድሜ ጠገብ ነው።'
+      },
+      {
+        id: 33,
+        topic: "1.3.1 Geological History",
+        q: "Two major biological events that occurred at the end of the Mesozoic Era were the disappearance of dinosaurs and the:",
+        options: { A: "Emergence of one-celled organisms like amoeba", B: "Evolution of modern humans", C: "Predominance of marine invertebrates", D: "Emergence of mammals, birds, and flowering plants" },
+        ans: "D",
+        en: "While reptiles and dinosaurs dominated the Mesozoic Era, its end was marked by the extinction of dinosaurs and the emergence of mammals, birds, and flowering plants.",
+        am: 'በሜሶዞይክ ዘመን መጨረሻ ላይ የተከሰቱ ሁለት ታላላቅ ባዮሎጂያዊ ክስተቶች የዳይኖሰሮች መጥፋት እና የአጥቢ እንስሳት፣ የወፎች እንዲሁም የአበባ ተክሎች መከሰት ናቸው።'
+      },
+      {
+        id: 34,
+        topic: "1.3.1 Geological History",
+        q: "The pouring out of extensive basaltic lava (Trappean lava series) and the formation of the Great East African Rift Valley occurred during the:",
+        options: { A: "Triassic Period", B: "Cretaceous Period", C: "Tertiary Period", D: "Quaternary Period" },
+        ans: "C",
+        en: "During the Tertiary Period of the Cenozoic Era (70–2 million years ago), maximum doming cracked the crust, pouring out the Trappean basaltic lava that formed the Ethiopian Highlands and creating the Great East African Rift Valley.",
+        am: 'በሴኖዞይክ ዘመን በተርሸሪ ክፍለ-ዘመን (ከ70–2 ሚሊዮን ዓመታት በፊት) ከፍተኛ የመሬት መነሳትና መሰንጠቅ በመከሰቱ የትራፒያን ላቫ (Trappean lava) ፈስሶ ደጋማ ቦታዎችን የፈጠረ ሲሆን ታላቁ የምሥራቅ አፍሪካ ስምጥ ሸለቆም ተፈጥሯል።'
+      },
+      {
+        id: 35,
+        topic: "1.3.1 Geological History",
+        q: "Which of the following geological features was formed during the Quaternary Period of the Cenozoic Era?",
+        options: { A: "Active volcano of Ertalle and Afar Horst", B: "Adigrat sandstone and Hintalo limestone", C: "Old crystalline basement complex rocks", D: "Paleozoic inselbergs" },
+        ans: "A",
+        en: "The Quaternary Period (2 million years ago to present) featured recent volcanic and depositional activity, forming the Afar Horst, active volcano Ertalle, dormant Mt. Fentalle, Metahara lava fields, hot springs, and pluvial deposits.",
+        am: 'በኳተርነሪ ክፍለ-ዘመን (ከ2 ሚሊዮን ዓመታት በፊት እስከ አሁን) የተፈጠሩ ዋና ዋና ቅርጾች የአፋር ሆርስት፣ ንቁው የኤርታሌ እሳተ ገሞራ፣ የፈንታሌ ተራራ፣ የመተሐራ ላቫ ሜዳ እና ፍል ውኃዎች ናቸው።'
+      },
+      {
+        id: 36,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: 'Ethiopia is known as the "Roof of Eastern Africa" primarily because:',
+        options: { A: "It has the largest desert in East Africa", B: "56% of its land lies above 1,000 meters", C: "It is located entirely in the Northern Hemisphere", D: "All of its rivers drain into the Indian Ocean" },
+        ans: "B",
+        en: "Using 1,000 meters as the boundary between lowlands and highlands, 56% of Ethiopia's total landmass is highland. No other country in Eastern Africa has such a large proportion of elevated terrain.",
+        am: '1,000 ሜትርን የደጋና የቆላ መለያ ብንወስድ 56% የሚሆነው የኢትዮጵያ መሬት ከ1,000 ሜትር በላይ ከፍታ ስላለው ሀገሪቱ "የምሥራቅ አፍሪካ ጣሪያ" (Roof of Eastern Africa) ትባላለች።'
+      },
+      {
+        id: 37,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "What is the altitudinal range of Ethiopia from its lowest point (Kobar Sink) to its highest peak (Ras Dashen)?",
+        options: { A: "116 m below sea level to 4,620 m above sea level", B: "100 m below sea level to 4,377 m above sea level", C: "500 m above sea level to 4,620 m above sea level", D: "116 m below sea level to 4,200 m above sea level" },
+        ans: "A",
+        en: "Ethiopia exhibits extreme relief, stretching from 116 meters below mean sea level at the Dallol Depression (Kobar Sink) in Afar up to 4,620 meters above sea level at Mount Ras Dashen in the Semein Mountains.",
+        am: 'የኢትዮጵያ የከፍታ ልዩነት እጅግ ሰፊ ሲሆን ከባሕር ጠለል በታች 116 ሜትር ከሚገኘው የዳሎል ዝቅተኛ ቦታ (ኮባር ሲንክ) እስከ 4,620 ሜትር ከፍታ እስካለው የራስ ዳሸን ተራራ ድረስ ይዘረጋል።'
+      },
+      {
+        id: 38,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "The existing landforms of Ethiopia are the result of two opposing forces: endogenic forces (internal) and:",
+        options: { A: "Tectonic forces", B: "Volcanic forces", C: "Exogenic forces", D: "Epeirogenic forces" },
+        ans: "C",
+        en: "Ethiopia's diverse landforms were created by the combined action of internal (endogenic) forces like volcanism and tectonics, and external surface (exogenic) forces like denudation and peneplanation.",
+        am: 'አሁን የሚታዩት የኢትዮጵያ የመሬት ገጽታዎች የተፈጠሩት ከመሬት ውስጥ በሚመነጩ ኃይሎች (Endogenic forces) እና በመሬት ገጽ ላይ በሚከናወኑ ውጫዊ ኃይሎች (Exogenic forces) ጥምር ተጽዕኖ ነው።'
+      },
+      {
+        id: 39,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "Which physiographic region is the largest in Ethiopia, accounting for 44% of the country's total area?",
+        options: { A: "The Southeastern Highlands", B: "The Ethiopian Rift Valley", C: "The Western Lowlands", D: "The Western Highlands" },
+        ans: "D",
+        en: "The Western Highlands stretch from Tigray in the north to Gamo and Goffa in the southwest, making up 44% of Ethiopia's total area — the largest physiographic division in the country.",
+        am: 'ምዕራባዊው ደጋማ ክፍል (The Western Highlands) ከሰሜን ትግራይ እስከ ደቡብ ምዕራብ ጋሞና ጎፋ የሚዘረጋ ሲሆን የሀገሪቱን 44% ቆዳ ስፋት በመሸፈን ትልቁ የመልክዓ ምድር ክፍል ነው።'
+      },
+      {
+        id: 40,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "The Plateau of Tigray is bounded in the north and south respectively by which two rivers?",
+        options: { A: "Tekezze and Abbay", B: "Mereb and Tekezze", C: "Abbay and Baro", D: "Awash and Mereb" },
+        ans: "B",
+        en: "The Tigrean Plateau is the northernmost subdivision of the Western Highlands, bounded by the Mereb River to the north and the Tekezze River to the south.",
+        am: 'የትግራይ ፕላቶ በምዕራባዊው ደጋማ ክፍል ሰሜናዊ ጫፍ የሚገኝ ሲሆን በሰሜን በመረብ ወንዝ፣ በደቡብ ደግሞ በተከዜ ወንዝ ይዋሰናል።'
+      },
+      {
+        id: 41,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "Why are the soils of the Plateau of Tigray generally poor and thin, with exposed sandstone and limestone?",
+        options: { A: "The overlying basalt has been eroded over long periods", B: "The plateau was never covered by volcanic lava", C: "It lies entirely below 500 meters altitude", D: "It receives over 2,000 mm of torrential rainfall annually" },
+        ans: "A",
+        en: "Due to long periods of human inhabitation and severe erosion, the overlying Tertiary basaltic lava on the Tigray Plateau has been worn away, exposing older sandstones and limestones and leaving thin, poor soils.",
+        am: 'በትግራይ ፕላቶ ላይ ለረጅም ዘመናት በነበረው የሰው ልጅ አሠፋፈርና ከፍተኛ የአፈር መሸርሸር ምክንያት የላይኛው ባዛልት ዓለት ተሸርሽሮ ስለጠፋ አሸዋና የኖራ ዓለቶች ተገልጠዋል፤ አፈሩም ስስና ድሃ ሆኗል።'
+      },
+      {
+        id: 42,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "Small, flat-topped arable lands isolated from one another by deep gorges in the North Central Massif are locally known as:",
+        options: { A: "Grabens", B: "Horsts", C: "Ambas", D: "Troughs" },
+        ans: "C",
+        en: "The North Central Massif is heavily dissected by the Abbay and Tekezze river systems, leaving small, steep-sided, flat-topped arable tablelands isolated by deep gorges known locally as ambas.",
+        am: 'በሰሜን መካከለኛው ተራራማ ክፍል በአባይና ተከዜ ወንዞች ጥልቅ ሸለቆዎች ተከፋፍለውና ተነጥለው የሚገኙ ጠፍጣፋ የእርሻ ቦታዎች "አምባዎች" (Ambas) በመባል ይታወቃሉ።'
+      },
+      {
+        id: 43,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "In the North Central Massif, the western mountains of Gondar and Gojjam are connected to the eastern mountains of Wollo by the:",
+        options: { A: "Konso Highlands", B: "Amedamit-Choke ridge", C: "Amaro mountain range", D: "Yeju-Wadla Delanta land bridge" },
+        ans: "D",
+        en: "Although deep gorges separate the western mountain systems of Gondar and Gojjam from the eastern mountains of Wollo, they are linked at one point by the Yeju-Wadla Delanta land bridge (ridge).",
+        am: 'የጎንደርና የጎጃም ተራራማ ክፍሎች ከምሥራቁ የወሎ ተራሮች በጥልቅ ሸለቆዎች የተለዩ ቢሆኑም በአንድ ቦታ ላይ በየጁ-ዋድላ ደላንታ የየብስ ድልድይ (Yeju-Wadla Delanta land bridge) ይገናኛሉ።'
+      },
+      {
+        id: 44,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "Which sub-division of the Western Highlands is the smallest and serves as a dome-shaped watershed between the Awash, Omo-Gibe, and Abbay river basins?",
+        options: { A: "The Plateau of Shewa", B: "The Plateau of Tigray", C: "The Southwestern Highlands", D: "The North Central Massif" },
+        ans: "A",
+        en: "The Plateau of Shewa (Central Plateau) is the smallest subdivision of the Western Highlands. Its dome-shaped terrain acts as a major watershed dividing the Awash, Omo-Gibe, and Abbay basins.",
+        am: 'የሸዋ ፕላቶ (መካከለኛው ፕላቶ) ከምዕራባዊው ደጋማ ክፍል ትንሹ ንዑስ ክፍል ሲሆን፣ ጉልላት መሰል ቅርጹ ለአዋሽ፣ ለኦሞ-ጊቤ እና ለአባይ ወንዞች ተፋሰስ መለያ (watershed) ሆኖ ያገለግላል።'
+      },
+      {
+        id: 45,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "Which highland region is the wettest in Ethiopia (receiving above 1,500 mm annual rainfall) and has Mount Gughe (4,200 m) as its highest peak?",
+        options: { A: "The Plateau of Tigray", B: "The Southwestern Highlands", C: "The Hararghe Plateaus", D: "The Arsi Plateau" },
+        ans: "B",
+        en: "The Southwestern Highlands (covering Wollega, Illubabor, Jimma, Kafa, Gamo, and Goffa) are the wettest region in Ethiopia with over 1,500 mm annual rainfall, and Mount Gughe (4,200 m) in the Gamo plateau is its highest peak.",
+        am: 'ደቡብ ምዕራባዊ ደጋማ ቦታዎች (ወለጋ፣ ኢሉባቦር፣ ጅማ፣ ካፋ፣ ጋሞና ጎፋ) ከ1,500 ሚ.ሜ በላይ ዓመታዊ ዝናብ በማግኘት የኢትዮጵያ እርጥበታማ ክፍል ሲሆኑ፣ ከፍተኛው ተራራም ጉጌ (4,200 ሜ) ነው።'
+      },
+      {
+        id: 46,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "Among the Western Lowlands of Ethiopia, which sub-division is the wettest, allowing its main river to have an almost regular flow throughout the year?",
+        options: { A: "Tekezze and Angereb Lowlands", B: "Abbay Dinder Lowlands", C: "Baro-Akobo Lowlands", D: "Omo-Gibe Lowlands" },
+        ans: "C",
+        en: "Compared to the other arid/semi-arid Western Lowlands, the Baro-Akobo Lowland is the wettest, giving the Baro River a nearly regular flow of water throughout most of the year.",
+        am: 'ከምዕራባዊ ቆላማ አካባቢዎች መካከል የባሮ-አኮቦ ቆላ እጅግ እርጥበታማ በመሆኑ የባሮ ወንዝ በዓመቱ ውስጥ በአብዛኛው ጊዜ መደበኛ የውኃ ፍሰት እንዲኖረው አስችሎታል።'
+      },
+      {
+        id: 47,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "The Arsi Plateau is widely known for wheat production, whereas the neighboring Bale Massif (separated from Arsi by the Wabe River) is known for:",
+        options: { A: "Coffee", B: "Teff", C: "Sorghum", D: "Barley" },
+        ans: "D",
+        en: "The Arsi Plateau is famous for wheat production, while the neighboring Bale Massif (separated by the Wabe River) is well known for barley production.",
+        am: 'የአርሲ ፕላቶ በስንዴ ምርት በስፋት የሚታወቅ ሲሆን፣ በዋቤ ወንዝ የሚለየው ጎረቤቱ የባሌ ተራራማ ክፍል ደግሞ በገብስ (Barley) ምርት ይታወቃል።'
+      },
+      {
+        id: 48,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "What is the highest mountain peak in the Southeastern Highlands (located in the Bale Massif)?",
+        options: { A: "Mount Tulu Dimtu (4,377 m)", B: "Mount Batu (4,307 m)", C: "Mount Kaka (4,180 m)", D: "Mount Gara Muletta (3,381 m)" },
+        ans: "A",
+        en: "Mount Tulu Dimtu (4,377 m a.m.s.l.) in the Bale Massif is the highest peak in the Southeastern Highlands (and the second highest in Ethiopia after Ras Dashen), followed by Mount Batu (4,307 m).",
+        am: 'በባሌ ተራሮች ውስጥ የሚገኘው ቱሉ ዲምቱ (4,377 ሜትር) በደቡብ ምሥራቅ ደጋማ ቦታዎች ውስጥ ከፍተኛው ተራራ ሲሆን ከእርሱ ቀጥሎ ባቱ ተራራ (4,307 ሜ) ይገኛል።'
+      },
+      {
+        id: 49,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "Which subdivision of the Ethiopian Rift Valley is the narrowest, most elevated, wettest, most densely populated, and supports sedentary farming?",
+        options: { A: "The Afar Triangle", B: "The Main Ethiopian Rift (Lakes' Region)", C: "The Chew-Bahir Rift", D: "The Dallol Depression" },
+        ans: "B",
+        en: "The Main Ethiopian Rift (Central/Lakes' Region), extending from the lower Awash basin to Lake Chamo, is the narrowest, highest, wettest, most vegetated, and most densely populated part of the Rift Valley where sedentary farming thrives.",
+        am: 'መካከለኛው የኢትዮጵያ ስምጥ ሸለቆ ወይም የሐይቆች ክልል (Main Ethiopian Rift) ከስምጥ ሸለቆው ክፍሎች እጅግ ጠባብ፣ ከፍተኛ፣ እርጥበታማና ጥቅጥቅ ያለ ሕዝብ የሚኖርበት ሲሆን ቋሚ እርሻም ይካሄድበታል።'
+      },
+      {
+        id: 50,
+        topic: "1.3.2 Landforms of Ethiopia",
+        q: "Near Arba Minch, the Chew-Bahir Rift (Omo-Gibe trough) is split into the Ganjuli and Galena Valleys by the:",
+        options: { A: "Semein Mountain System", B: "Chillalo Massif", C: "Amaro Mountain Range", D: "Amedamit-Choke Mountains" },
+        ans: "C",
+        en: "In the southern subdivision of the Ethiopian Rift Valley (Chew-Bahir Rift) near Arba Minch, the Amaro Mountain Range splits the rift floor into two valleys: the Ganjuli and Galena Valleys.",
+        am: 'በደቡባዊው የስምጥ ሸለቆ ክፍል (ጨው ባሕር ስምጥ ሸለቆ) በአርባ ምንጭ አካባቢ የአማሮ ተራራ ሰንሰለት (Amaro Mountain Range) ሸለቆውን ወደ ጋንጁሊ እና ጋሌና ሸለቆዎች ይከፍለዋል።'
+      }
+    ];
+
+    /*************************************************************************
+     * 2. APPLICATION STATE & STORAGE
+     *************************************************************************/
+    const TEACHER_EMAIL = "mesayferedegn2@gmail.com";
+    const STORAGE_KEY = "grade9_geo_unit1_submissions_v1";
+
+    let state = {
+      studentName: "",
+      studentId: "",
+      studentSection: "",
+      currentIndex: 0,
+      answers: {}, // { [questionId]: "A" | "B" | "C" | "D" } — irreversible once set
+      startTime: null,
+      endTime: null,
+      submitted: false,
+      previousView: "view-start",
+      narratorAuto: true,
+      narratorRate: 1.0,
+      reviewFilter: "all"
+    };
+
+    let selectedBritishVoice = null;
+    let pendingDialogAction = null;
+
+    /*************************************************************************
+     * 3. DEDICATED BRITISH FEMALE VOICE NARRATOR (Web Speech API)
+     *************************************************************************/
+    function loadBritishFemaleVoice() {
+      try {
+        if (!("speechSynthesis" in window)) {
+          document.getElementById("detected-voice-name").textContent = "Speech synthesis not supported in this browser.";
+          return;
+        }
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || voices.length === 0) return;
+
+        // Priority list for authentic British English Female voices across Chrome, Edge, Safari, Windows, macOS, Android
+        const preferredNames = [
+          "google uk english female",
+          "microsoft libby",
+          "microsoft sonia",
+          "microsoft hazel",
+          "microsoft susan",
+          "serena",
+          "martha",
+          "kate",
+          "stephanie",
+          "emma",
+          "amy",
+          "fiona",
+          "siri voice 1",
+          "en-gb"
+        ];
+
+        const gbVoices = voices.filter(v =>
+          v.lang && (v.lang.toLowerCase().includes("en-gb") || v.lang.toLowerCase().includes("en_gb"))
+        );
+
+        let chosen = null;
+
+        // 1. Match known British female voice names inside en-GB
+        for (const pref of preferredNames) {
+          chosen = gbVoices.find(v => v.name.toLowerCase().includes(pref) && !v.name.toLowerCase().includes("male"));
+          if (chosen) break;
+        }
+        // 2. Any en-GB voice that mentions "female"
+        if (!chosen) {
+          chosen = gbVoices.find(v => v.name.toLowerCase().includes("female"));
+        }
+        // 3. Any en-GB voice not explicitly labeled "male" (e.g., Daniel, George, Ryan)
+        if (!chosen) {
+          const maleHints = ["male", "daniel", "george", "ryan", "arthur", "oliver", "alfie"];
+          chosen = gbVoices.find(v => !maleHints.some(m => v.name.toLowerCase().includes(m)));
+        }
+        // 4. Fallback to first en-GB voice
+        if (!chosen && gbVoices.length > 0) {
+          chosen = gbVoices[0];
+        }
+        // 5. Fallback to any English female voice
+        if (!chosen) {
+          chosen = voices.find(v => v.lang.toLowerCase().startsWith("en") && v.name.toLowerCase().includes("female"))
+            || voices.find(v => v.lang.toLowerCase().startsWith("en"))
+            || voices[0];
+        }
+
+        selectedBritishVoice = chosen;
+        const labelEl = document.getElementById("detected-voice-name");
+        if (labelEl && chosen) {
+          labelEl.textContent = `${chosen.name} (${chosen.lang})`;
+        }
+      } catch (err) {
+        console.error("Voice detection error:", err);
+      }
+    }
+
+    function speakText(text) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        if (!text) return;
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        if (selectedBritishVoice) {
+          utterance.voice = selectedBritishVoice;
+          utterance.lang = selectedBritishVoice.lang || "en-GB";
+        } else {
+          utterance.lang = "en-GB";
+        }
+        utterance.rate = state.narratorRate;
+        utterance.pitch = 1.06; // Slightly warm feminine pitch
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.error("Speech error:", err);
+      }
+    }
+
+    function stopNarration() {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function toggleNarratorAuto() {
+      state.narratorAuto = !state.narratorAuto;
+      const btn = document.getElementById("btn-narrator-toggle");
+      const label = document.getElementById("narrator-status-label");
+      if (state.narratorAuto) {
+        label.textContent = "UK Narrator: ON";
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100";
+        showToast("British female narrator enabled.");
+      } else {
+        stopNarration();
+        label.textContent = "UK Narrator: OFF";
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200";
+        showToast("Voice narrator muted.");
+      }
+    }
+
+    function updateNarratorRate() {
+      state.narratorRate = parseFloat(document.getElementById("narrator-rate").value) || 1.0;
+    }
+
+    function narrateCurrentQuestion() {
+      const item = QUESTIONS[state.currentIndex];
+      if (!item) return;
+      const script = `Question ${item.id}. ${item.q} Option A: ${item.options.A}. Option B: ${item.options.B}. Option C: ${item.options.C}. Option D: ${item.options.D}.`;
+      speakText(script);
+    }
+
+    function narrateCurrentExplanation() {
+      const item = QUESTIONS[state.currentIndex];
+      if (!item) return;
+      speakText(`Explanation for question ${item.id}. ${item.en}`);
+    }
+
+    function narrateResultSummary() {
+      const { score, percentage } = calculateScore();
+      speakText(`Well done, ${state.studentName}. You have completed the Grade 9 Geography Unit One Examination. Your final score is ${score} out of 50, which is ${percentage} percent.`);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = loadBritishFemaleVoice;
+      loadBritishFemaleVoice();
+    }
+
+    /*************************************************************************
+     * 4. VIEW SWITCHING & QUIZ INITIALIZATION
+     *************************************************************************/
+    function switchView(viewId) {
+      const views = ["view-start", "view-quiz", "view-results", "view-teacher"];
+      views.forEach(id => {
+        const el = document.getElementById(id);
+        if (id === viewId) {
+          el.classList.remove("hidden");
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+      if (viewId !== "view-teacher") {
+        state.previousView = viewId;
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startQuiz() {
+      const nameInput = document.getElementById("input-fullname").value.trim();
+      const idInput = document.getElementById("input-idnumber").value.trim();
+      const sectionInput = document.getElementById("input-section").value.trim();
+      const errBox = document.getElementById("start-error");
+      const errText = document.getElementById("start-error-text");
+
+      if (!nameInput || !idInput) {
+        errText.textContent = "Please enter both your Full Name and ID Number to start the exam.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      errBox.classList.add("hidden");
+
+      state.studentName = nameInput;
+      state.studentId = idInput;
+      state.studentSection = sectionInput;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.startTime = Date.now();
+      state.endTime = null;
+      state.submitted = false;
+
+      // Update header student display
+      document.getElementById("display-student-name").textContent = state.studentName;
+      document.getElementById("display-student-id").textContent = state.studentId + (state.studentSection ? ` (${state.studentSection})` : "");
+      const initials = state.studentName.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+      document.getElementById("student-avatar").textContent = initials || "ST";
+
+      switchView("view-quiz");
+      renderQuestion();
+    }
+
+    /*************************************************************************
+     * 5. RENDERING QUESTIONS & IRREVERSIBLE INSTANT FEEDBACK
+     *************************************************************************/
+    function renderQuestion() {
+      const item = QUESTIONS[state.currentIndex];
+      const userAns = state.answers[item.id];
+      const isAnswered = Boolean(userAns);
+
+      // Progress & Live Stats
+      const answeredCount = Object.keys(state.answers).length;
+      const { score } = calculateScore();
+      document.getElementById("stat-answered").textContent = answeredCount;
+      document.getElementById("stat-live-score").textContent = score;
+      document.getElementById("quiz-progress-bar").style.width = `${((state.currentIndex + 1) / QUESTIONS.length) * 100}%`;
+
+      // Question Badges & Text
+      document.getElementById("q-badge-num").textContent = `Question ${item.id} of ${QUESTIONS.length}`;
+      document.getElementById("q-topic-badge").textContent = item.topic;
+      document.getElementById("q-text").textContent = `${item.id}. ${item.q}`;
+
+      // Render Clickable Option Buttons
+      const optionsContainer = document.getElementById("options-container");
+      optionsContainer.innerHTML = "";
+
+      ["A", "B", "C", "D"].forEach(letter => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered; // Irreversible lock once answered
+
+        let styleClasses = "group w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 ";
+        let badgeClasses = "w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 transition-all ";
+
+        if (!isAnswered) {
+          styleClasses += "bg-white border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/40 cursor-pointer active:scale-[0.99] shadow-sm";
+          badgeClasses += "bg-slate-100 text-slate-700 group-hover:bg-emerald-600 group-hover:text-white";
+        } else {
+          // Answered state: highlight correct in green, wrong user choice in red
+          if (letter === item.ans) {
+            styleClasses += "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm cursor-not-allowed";
+            badgeClasses += "bg-emerald-600 text-white";
+          } else if (letter === userAns && userAns !== item.ans) {
+            styleClasses += "bg-rose-50 border-rose-500 text-rose-950 shadow-sm cursor-not-allowed";
+            badgeClasses += "bg-rose-600 text-white";
+          } else {
+            styleClasses += "bg-slate-50 border-slate-200 text-slate-400 opacity-65 cursor-not-allowed";
+            badgeClasses += "bg-slate-200 text-slate-500";
+          }
+        }
+
+        btn.className = styleClasses;
+        btn.innerHTML = `
+          <span class="${badgeClasses}">${letter}</span>
+          <span class="text-sm sm:text-base font-medium leading-snug pt-1 flex-1">${item.options[letter]}</span>
+          ${isAnswered && letter === item.ans ? '<span class="text-emerald-600 font-bold text-xs uppercase self-center">✓ Correct</span>' : ''}
+          ${isAnswered && letter === userAns && userAns !== item.ans ? '<span class="text-rose-600 font-bold text-xs uppercase self-center">✗ Your Choice</span>' : ''}
+        `;
+
+        if (!isAnswered) {
+          btn.onclick = () => selectOption(item.id, letter);
+        }
+        optionsContainer.appendChild(btn);
+      });
+
+      // Instant Feedback Box
+      const fbBox = document.getElementById("feedback-box");
+      if (isAnswered) {
+        const isCorrect = userAns === item.ans;
+        fbBox.classList.remove("hidden");
+        fbBox.className = `rounded-2xl border p-5 space-y-4 animate-fade-in ${
+          isCorrect ? "bg-emerald-50/70 border-emerald-300" : "bg-rose-50/70 border-rose-300"
+        }`;
+
+        const fbIcon = document.getElementById("feedback-icon");
+        const fbTitle = document.getElementById("feedback-title");
+        if (isCorrect) {
+          fbIcon.className = "w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-emerald-600 text-white font-bold text-sm";
+          fbIcon.textContent = "✓";
+          fbTitle.className = "font-extrabold text-base text-emerald-900";
+          fbTitle.textContent = `Correct! Option ${item.ans} is the right answer.`;
+        } else {
+          fbIcon.className = "w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-rose-600 text-white font-bold text-sm";
+          fbIcon.textContent = "✗";
+          fbTitle.className = "font-extrabold text-base text-rose-900";
+          fbTitle.textContent = `Incorrect. You selected ${userAns}, but the correct answer is ${item.ans}.`;
+        }
+
+        document.getElementById("exp-en").textContent = item.en;
+        document.getElementById("exp-am").textContent = item.am;
+      } else {
+        fbBox.classList.add("hidden");
+      }
+
+      // Navigation Buttons State
+      document.getElementById("btn-back").disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById("btn-next-skip");
+      const nextLabel = document.getElementById("btn-next-skip-label");
+      if (state.currentIndex === QUESTIONS.length - 1) {
+        nextBtn.classList.add("hidden");
+      } else {
+        nextBtn.classList.remove("hidden");
+        nextLabel.textContent = isAnswered ? "Next Question" : "Jump Next / Skip";
+      }
+
+      // Auto-read question if narrator is ON and question hasn't been answered yet
+      if (state.narratorAuto && !isAnswered) {
+        narrateCurrentQuestion();
+      } else {
+        stopNarration();
+      }
+    }
+
+    function selectOption(questionId, chosenLetter) {
+      // Enforce irreversibility
+      if (state.answers[questionId]) return;
+
+      state.answers[questionId] = chosenLetter;
+      const item = QUESTIONS.find(q => q.id === questionId);
+      const isCorrect = chosenLetter === item.ans;
+
+      renderQuestion();
+
+      // Voice feedback if narrator is enabled
+      if (state.narratorAuto) {
+        const voiceMsg = isCorrect
+          ? `Correct! ${item.en}`
+          : `Incorrect. The correct answer is option ${item.ans}: ${item.options[item.ans]}. ${item.en}`;
+        speakText(voiceMsg);
+      }
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextOrSkipQuestion() {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    /*************************************************************************
+     * 6. QUESTION NAVIGATOR MODAL
+     *************************************************************************/
+    function toggleNavigatorModal() {
+      const modal = document.getElementById("modal-navigator");
+      if (modal.classList.contains("hidden")) {
+        renderNavigatorGrid();
+        modal.classList.remove("hidden");
+      } else {
+        modal.classList.add("hidden");
+      }
+    }
+
+    function renderNavigatorGrid() {
+      const grid = document.getElementById("navigator-grid");
+      grid.innerHTML = "";
+      QUESTIONS.forEach((item, idx) => {
+        const userAns = state.answers[item.id];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "h-10 rounded-xl font-bold text-xs transition-all flex items-center justify-center ";
+
+        if (userAns) {
+          cls += userAns === item.ans
+            ? "bg-emerald-500 text-white hover:bg-emerald-600"
+            : "bg-rose-500 text-white hover:bg-rose-600";
+        } else {
+          cls += "bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+        if (idx === state.currentIndex) {
+          cls += " ring-2 ring-offset-1 ring-amber-500";
+        }
+
+        btn.className = cls;
+        btn.textContent = item.id;
+        btn.onclick = () => {
+          state.currentIndex = idx;
+          toggleNavigatorModal();
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    /*************************************************************************
+     * 7. AUTO-GRADING, SUBMISSION & RESULTS
+     *************************************************************************/
+    function calculateScore() {
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      QUESTIONS.forEach(item => {
+        const ans = state.answers[item.id];
+        if (!ans) skipped++;
+        else if (ans === item.ans) correct++;
+        else wrong++;
+      });
+
+      const percentage = Math.round((correct / QUESTIONS.length) * 100);
+      return { score: correct, wrong, skipped, percentage };
+    }
+
+    function getLetterGrade(pct) {
+      if (pct >= 90) return { grade: "A+ (Excellent)", msg: "Outstanding mastery of Ethiopia's geological history and topography!" };
+      if (pct >= 80) return { grade: "A (Very Good)", msg: "Great work! You have a strong command of Unit One concepts." };
+      if (pct >= 70) return { grade: "B (Good)", msg: "Good performance! Review the missed explanations to reach mastery." };
+      if (pct >= 50) return { grade: "C (Satisfactory)", msg: "You passed! Spend extra time reviewing the bilingual explanations below." };
+      return { grade: "F (Needs Improvement)", msg: "Keep practicing! Carefully study all 50 bilingual explanations below and try again." };
+    }
+
+    function requestSubmitQuiz() {
+      const answeredCount = Object.keys(state.answers).length;
+      const remaining = QUESTIONS.length - answeredCount;
+      const msg = remaining > 0
+        ? `You have answered ${answeredCount} out of ${QUESTIONS.length} questions (${remaining} unanswered). Unanswered questions will be marked as 0. Are you sure you want to submit now?`
+        : `You have answered all ${QUESTIONS.length} questions! Click "Submit Now" to finalize your grade and view your complete report.`;
+
+      openDialog("Submit Examination?", msg, "Submit Now", finalizeSubmission);
+    }
+
+    function finalizeSubmission() {
+      stopNarration();
+      state.endTime = Date.now();
+      state.submitted = true;
+
+      const { score, wrong, skipped, percentage } = calculateScore();
+      const { grade, msg } = getLetterGrade(percentage);
+      const elapsedSec = Math.max(1, Math.floor((state.endTime - state.startTime) / 1000));
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = elapsedSec % 60;
+      const timeFormatted = `${mins}m ${secs}s`;
+
+      // Save to Teacher Dashboard (localStorage)
+      const record = {
+        id: "SUB-" + Date.now(),
+        studentName: state.studentName,
+        studentId: state.studentId,
+        studentSection: state.studentSection || "-",
+        score,
+        total: QUESTIONS.length,
+        percentage,
+        grade,
+        wrong,
+        skipped,
+        timeTaken: timeFormatted,
+        timestamp: new Date().toLocaleString()
+      };
+      saveSubmissionRecord(record);
+
+      // Populate Results View
+      document.getElementById("res-student-name").textContent = state.studentName;
+      document.getElementById("res-student-id").textContent = state.studentId;
+      if (state.studentSection) {
+        document.getElementById("res-student-section").textContent = state.studentSection;
+        document.getElementById("res-student-section-wrap").classList.remove("hidden");
+      } else {
+        document.getElementById("res-student-section-wrap").classList.add("hidden");
+      }
+      document.getElementById("res-score").textContent = score;
+      document.getElementById("res-percent").textContent = `${percentage}%`;
+      document.getElementById("res-grade").textContent = grade;
+      document.getElementById("res-performance-msg").textContent = msg;
+
+      document.getElementById("res-correct-count").textContent = score;
+      document.getElementById("res-wrong-count").textContent = wrong;
+      document.getElementById("res-skipped-count").textContent = skipped;
+      document.getElementById("res-time-taken").textContent = timeFormatted;
+
+      state.reviewFilter = "all";
+      renderReviewList();
+      switchView("view-results");
+
+      if (state.narratorAuto) {
+        narrateResultSummary();
+      }
+    }
+
+    function filterReview(type) {
+      state.reviewFilter = type;
+      ["all", "wrong", "correct"].forEach(k => {
+        const btn = document.getElementById(`filter-${k}`);
+        if (k === type) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById("review-list");
+      container.innerHTML = "";
+
+      const filtered = QUESTIONS.filter(item => {
+        const userAns = state.answers[item.id];
+        if (state.reviewFilter === "correct") return userAns === item.ans;
+        if (state.reviewFilter === "wrong") return userAns !== item.ans;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-center py-8 text-sm text-slate-500">No questions match this filter.</p>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const userAns = state.answers[item.id];
+        const isCorrect = userAns === item.ans;
+        const statusBadge = isCorrect
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Correct</span>`
+          : userAns
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">Wrong (Chose ${userAns})</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">Unanswered</span>`;
+
+        const card = document.createElement("div");
+        card.className = `rounded-2xl border p-5 space-y-3 ${isCorrect ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/25"}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-500">Question ${item.id} &bull; ${item.topic}</span>
+            ${statusBadge}
+          </div>
+          <p class="font-bold text-slate-900 text-sm sm:text-base">${item.id}. ${item.q}</p>
+          <div class="text-xs sm:text-sm space-y-1">
+            <p class="text-emerald-800 font-semibold">Correct Answer: ${item.ans}. ${item.options[item.ans]}</p>
+            ${userAns && !isCorrect ? `<p class="text-rose-700 font-semibold">Your Answer: ${userAns}. ${item.options[userAns]}</p>` : ""}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-200/70">
+            <div class="bg-white rounded-xl p-3 border border-slate-200 text-xs sm:text-sm text-slate-700">
+              <strong class="block text-emerald-700 text-[11px] uppercase mb-1">English Explanation</strong>
+              ${item.en}
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-slate-200 text-xs sm:text-sm text-slate-800 amharic-text">
+              <strong class="block text-amber-700 text-[11px] uppercase mb-1">የአማርኛ ማብራሪያ</strong>
+              ${item.am}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /*************************************************************************
+     * 8. EMAIL SCORE SUBMISSION & CLIPBOARD FALLBACK
+     *************************************************************************/
+    function buildEmailReportText() {
+      const { score, wrong, skipped, percentage } = calculateScore();
+      const { grade } = getLetterGrade(percentage);
+      const timeTaken = document.getElementById("res-time-taken").textContent;
+      const dateStr = new Date().toLocaleString();
+
+      return [
+        "GRADE 9 GEOGRAPHY — UNIT ONE EXAMINATION RESULT",
+        "==================================================",
+        `Student Full Name : ${state.studentName}`,
+        `Student ID Number : ${state.studentId}`,
+        `Section           : ${state.studentSection || "N/A"}`,
+        `Date & Time       : ${dateStr}`,
+        `Time Taken        : ${timeTaken}`,
+        "--------------------------------------------------",
+        `Final Score       : ${score} / ${QUESTIONS.length} (${percentage}%)`,
+        `Grade             : ${grade}`,
+        `Correct Answers   : ${score}`,
+        `Incorrect Answers : ${wrong}`,
+        `Unanswered        : ${skipped}`,
+        "==================================================",
+        "Submitted via Grade 9 Geography Interactive Quiz Portal."
+      ].join("\n");
+    }
+
+    function sendScoreViaEmail() {
+      try {
+        const { score, percentage } = calculateScore();
+        const subject = encodeURIComponent(`Grade 9 Geography Unit 1 Score - ${state.studentName} (${state.studentId}) - ${score}/50 (${percentage}%)`);
+        const body = encodeURIComponent(buildEmailReportText());
+        window.location.href = `mailto:${TEACHER_EMAIL}?subject=${subject}&body=${body}`;
+        showToast(`Opening email app to send score to ${TEACHER_EMAIL}`);
+      } catch (err) {
+        console.error("Email launch error:", err);
+        showToast("Could not open email client. Please use 'Copy Report'.");
+      }
+    }
+
+    function copyReportToClipboard() {
+      try {
+        const text = buildEmailReportText();
+        const tempArea = document.createElement("textarea");
+        tempArea.value = text;
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempArea);
+        showToast(`Report copied! Paste and send to ${TEACHER_EMAIL}`);
+      } catch (err) {
+        console.error("Copy error:", err);
+        showToast("Unable to copy automatically.");
+      }
+    }
+
+    /*************************************************************************
+     * 9. TEACHER RESULTS DASHBOARD (localStorage)
+     *************************************************************************/
+    function getSubmissions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveSubmissionRecord(record) {
+      try {
+        const list = getSubmissions();
+        list.unshift(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        updateDashboardBadge();
+      } catch (err) {
+        console.error("Storage error:", err);
+      }
+    }
+
+    function updateDashboardBadge() {
+      const count = getSubmissions().length;
+      document.getElementById("dash-count-badge").textContent = count;
+    }
+
+    function openTeacherDashboard() {
+      stopNarration();
+      renderTeacherDashboard();
+      switchView("view-teacher");
+    }
+
+    function closeTeacherDashboard() {
+      switchView(state.previousView || "view-start");
+    }
+
+    function renderTeacherDashboard() {
+      const records = getSubmissions();
+      const tbody = document.getElementById("teacher-table-body");
+      tbody.innerHTML = "";
+
+      document.getElementById("kpi-total").textContent = records.length;
+
+      if (records.length === 0) {
+        document.getElementById("kpi-avg").textContent = "0%";
+        document.getElementById("kpi-high").textContent = "0/50";
+        document.getElementById("kpi-pass").textContent = "0%";
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-10 px-4 text-center text-slate-500">
+              No student submissions recorded yet. Complete and submit the quiz to see results appear here.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      const avgPct = Math.round(records.reduce((acc, r) => acc + r.percentage, 0) / records.length);
+      const highScore = Math.max(...records.map(r => r.score));
+      const passRate = Math.round((records.filter(r => r.percentage >= 50).length / records.length) * 100);
+
+      document.getElementById("kpi-avg").textContent = `${avgPct}%`;
+      document.getElementById("kpi-high").textContent = `${highScore}/50`;
+      document.getElementById("kpi-pass").textContent = `${passRate}%`;
+
+      records.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50 transition-colors";
+        const pctColor = r.percentage >= 70 ? "text-emerald-700 bg-emerald-50" : r.percentage >= 50 ? "text-amber-700 bg-amber-50" : "text-rose-700 bg-rose-50";
+
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-semibold text-slate-500">${idx + 1}</td>
+          <td class="py-3.5 px-4 font-bold text-slate-900">${escapeHtml(r.studentName)}</td>
+          <td class="py-3.5 px-4 text-slate-700 font-medium">${escapeHtml(r.studentId)}</td>
+          <td class="py-3.5 px-4 font-extrabold text-slate-900">${r.score}/${r.total}</td>
+          <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg font-bold text-xs ${pctColor}">${r.percentage}%</span></td>
+          <td class="py-3.5 px-4 text-xs font-semibold text-slate-700">${escapeHtml(r.grade)}</td>
+          <td class="py-3.5 px-4 text-xs text-slate-500">${escapeHtml(r.timestamp)}</td>
+          <td class="py-3.5 px-4 text-right">
+            <button type="button" onclick="emailSingleRecord('${r.id}')"
+              class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-bold transition-all">
+              Email
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function emailSingleRecord(recordId) {
+      const r = getSubmissions().find(item => item.id === recordId);
+      if (!r) return;
+      const subject = encodeURIComponent(`Grade 9 Geography Unit 1 Score - ${r.studentName} (${r.studentId})`);
+      const body = encodeURIComponent(
+        `Student Name: ${r.studentName}\nID Number: ${r.studentId}\nSection: ${r.studentSection}\nScore: ${r.score}/${r.total} (${r.percentage}%)\nGrade: ${r.grade}\nTime Taken: ${r.timeTaken}\nSubmitted At: ${r.timestamp}`
+      );
+      window.location.href = `mailto:${TEACHER_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function exportDashboardCSV() {
+      const records = getSubmissions();
+      if (records.length === 0) {
+        showToast("No records available to export.");
+        return;
+      }
+      const headers = ["Student Name", "ID Number", "Section", "Score", "Total", "Percentage (%)", "Grade", "Time Taken", "Submitted At"];
+      const rows = records.map(r => [
+        `"${(r.studentName || "").replace(/"/g, '""')}"`,
+        `"${(r.studentId || "").replace(/"/g, '""')}"`,
+        `"${(r.studentSection || "").replace(/"/g, '""')}"`,
+        r.score, r.total, r.percentage,
+        `"${(r.grade || "").replace(/"/g, '""')}"`,
+        `"${(r.timeTaken || "").replace(/"/g, '""')}"`,
+        `"${(r.timestamp || "").replace(/"/g, '""')}"`
+      ].join(","));
+
+      const csvContent = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Grade9_Geography_Unit1_Results.csv";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("CSV file downloaded!");
+    }
+
+    function requestClearDashboard() {
+      openDialog(
+        "Clear All Student Records?",
+        "This will permanently delete all saved student submissions from this browser's Teacher Dashboard. Do you wish to proceed?",
+        "Yes, Clear All",
+        () => {
+          localStorage.removeItem(STORAGE_KEY);
+          updateDashboardBadge();
+          renderTeacherDashboard();
+          showToast("All dashboard records cleared.");
+        }
+      );
+    }
+
+    function resetForNewStudent() {
+      stopNarration();
+      document.getElementById("input-fullname").value = "";
+      document.getElementById("input-idnumber").value = "";
+      document.getElementById("input-section").value = "";
+      switchView("view-start");
+    }
+
+    /*************************************************************************
+     * 10. CUSTOM DIALOG & TOAST HELPERS (ZERO alert/confirm)
+     *************************************************************************/
+    function openDialog(title, message, confirmLabel, onConfirm) {
+      document.getElementById("dialog-title").textContent = title;
+      document.getElementById("dialog-message").textContent = message;
+      const btnConfirm = document.getElementById("dialog-btn-confirm");
+      btnConfirm.textContent = confirmLabel;
+      pendingDialogAction = onConfirm;
+      btnConfirm.onclick = () => {
+        closeDialog();
+        if (typeof pendingDialogAction === "function") pendingDialogAction();
+      };
+      document.getElementById("modal-dialog").classList.remove("hidden");
+    }
+
+    function closeDialog() {
+      document.getElementById("modal-dialog").classList.add("hidden");
+      pendingDialogAction = null;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = msg;
+      el.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Initialize on page load
+    window.addEventListener("DOMContentLoaded", () => {
+      updateDashboardBadge();
+      loadBritishFemaleVoice();
+    });
+  </script>
+</body>
+</html>
